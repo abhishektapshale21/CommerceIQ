@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+data/raw/*.csv
+data/bi/*.csv
+data/bi/quality_report.json
+node_modules/
+.pbi/
+*.pbix
+.tools/
+*.zip

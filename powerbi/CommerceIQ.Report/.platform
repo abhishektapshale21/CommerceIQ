@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CommerceIQ"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c3f5c20f-b168-406d-a020-47f0fe505270"
+  }
+}

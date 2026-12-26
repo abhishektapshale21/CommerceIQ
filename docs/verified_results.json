@@ -1,0 +1,625 @@
+{
+  "engine": "PostgreSQL 17.5 on aarch64-unknown-linux-gnu, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit",
+  "kpis": {
+    "orders": 112000,
+    "delivered_orders": 105438,
+    "cancelled_orders": 5507,
+    "net_sales_inr": "1451937892.75",
+    "gross_profit_inr": "385980832.64",
+    "gross_margin_pct": "26.58",
+    "aov_inr": "13770.54",
+    "cancellation_pct": "4.92",
+    "purchasing_customers": 35443,
+    "repeat_customer_pct": "76.55",
+    "on_time_pct": "79.90",
+    "avg_delivery_days": "5.77",
+    "avg_review_rating": "4.01"
+  },
+  "quality_checks": [
+    {
+      "check_name": "order_line_sales_disagreement",
+      "violations": 0
+    },
+    {
+      "check_name": "inconsistent_fact_dimensions",
+      "violations": 0
+    },
+    {
+      "check_name": "late_order_flag_disagreement",
+      "violations": 0
+    },
+    {
+      "check_name": "orders_without_lines",
+      "violations": 0
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2024-01",
+      "total_orders": 3877,
+      "delivered_orders": 3683,
+      "net_sales_inr": "50891995.55",
+      "gross_profit_inr": "13715946.66",
+      "aov_inr": "13818.08",
+      "mom_sales_pct": null
+    },
+    {
+      "month": "2024-02",
+      "total_orders": 3679,
+      "delivered_orders": 3507,
+      "net_sales_inr": "49194659.20",
+      "gross_profit_inr": "13198935.05",
+      "aov_inr": "14027.56",
+      "mom_sales_pct": "-3.34"
+    },
+    {
+      "month": "2024-03",
+      "total_orders": 3941,
+      "delivered_orders": 3730,
+      "net_sales_inr": "51071848.05",
+      "gross_profit_inr": "13393415.04",
+      "aov_inr": "13692.18",
+      "mom_sales_pct": "3.82"
+    },
+    {
+      "month": "2024-04",
+      "total_orders": 3751,
+      "delivered_orders": 3568,
+      "net_sales_inr": "48655531.15",
+      "gross_profit_inr": "13058771.63",
+      "aov_inr": "13636.64",
+      "mom_sales_pct": "-4.73"
+    },
+    {
+      "month": "2024-05",
+      "total_orders": 3878,
+      "delivered_orders": 3707,
+      "net_sales_inr": "50798601.05",
+      "gross_profit_inr": "13506366.15",
+      "aov_inr": "13703.43",
+      "mom_sales_pct": "4.40"
+    },
+    {
+      "month": "2024-06",
+      "total_orders": 3738,
+      "delivered_orders": 3546,
+      "net_sales_inr": "48115068.30",
+      "gross_profit_inr": "12718149.04",
+      "aov_inr": "13568.83",
+      "mom_sales_pct": "-5.28"
+    },
+    {
+      "month": "2024-07",
+      "total_orders": 3957,
+      "delivered_orders": 3749,
+      "net_sales_inr": "51355759.30",
+      "gross_profit_inr": "13599226.09",
+      "aov_inr": "13698.52",
+      "mom_sales_pct": "6.74"
+    },
+    {
+      "month": "2024-08",
+      "total_orders": 3928,
+      "delivered_orders": 3732,
+      "net_sales_inr": "49470966.30",
+      "gross_profit_inr": "13244583.86",
+      "aov_inr": "13255.89",
+      "mom_sales_pct": "-3.67"
+    },
+    {
+      "month": "2024-09",
+      "total_orders": 3763,
+      "delivered_orders": 3578,
+      "net_sales_inr": "49794788.55",
+      "gross_profit_inr": "13472073.84",
+      "aov_inr": "13916.93",
+      "mom_sales_pct": "0.65"
+    },
+    {
+      "month": "2024-10",
+      "total_orders": 4635,
+      "delivered_orders": 4422,
+      "net_sales_inr": "60555292.10",
+      "gross_profit_inr": "15923218.13",
+      "aov_inr": "13694.10",
+      "mom_sales_pct": "21.61"
+    },
+    {
+      "month": "2024-11",
+      "total_orders": 4634,
+      "delivered_orders": 4422,
+      "net_sales_inr": "61021672.50",
+      "gross_profit_inr": "16188685.98",
+      "aov_inr": "13799.56",
+      "mom_sales_pct": "0.77"
+    },
+    {
+      "month": "2024-12",
+      "total_orders": 4779,
+      "delivered_orders": 4532,
+      "net_sales_inr": "62256581.30",
+      "gross_profit_inr": "16676017.73",
+      "aov_inr": "13737.11",
+      "mom_sales_pct": "2.02"
+    },
+    {
+      "month": "2025-01",
+      "total_orders": 5106,
+      "delivered_orders": 4816,
+      "net_sales_inr": "65702458.75",
+      "gross_profit_inr": "17472095.06",
+      "aov_inr": "13642.54",
+      "mom_sales_pct": "5.53"
+    },
+    {
+      "month": "2025-02",
+      "total_orders": 4711,
+      "delivered_orders": 4498,
+      "net_sales_inr": "62568403.35",
+      "gross_profit_inr": "16498341.87",
+      "aov_inr": "13910.27",
+      "mom_sales_pct": "-4.77"
+    },
+    {
+      "month": "2025-03",
+      "total_orders": 5174,
+      "delivered_orders": 4927,
+      "net_sales_inr": "69109639.50",
+      "gross_profit_inr": "18477180.35",
+      "aov_inr": "14026.72",
+      "mom_sales_pct": "10.45"
+    },
+    {
+      "month": "2025-04",
+      "total_orders": 5030,
+      "delivered_orders": 4785,
+      "net_sales_inr": "65093065.25",
+      "gross_profit_inr": "17203619.11",
+      "aov_inr": "13603.57",
+      "mom_sales_pct": "-5.81"
+    },
+    {
+      "month": "2025-05",
+      "total_orders": 5088,
+      "delivered_orders": 4854,
+      "net_sales_inr": "66679048.05",
+      "gross_profit_inr": "17720731.63",
+      "aov_inr": "13736.93",
+      "mom_sales_pct": "2.44"
+    },
+    {
+      "month": "2025-06",
+      "total_orders": 4943,
+      "delivered_orders": 4719,
+      "net_sales_inr": "63145947.10",
+      "gross_profit_inr": "16806072.98",
+      "aov_inr": "13381.21",
+      "mom_sales_pct": "-5.30"
+    },
+    {
+      "month": "2025-07",
+      "total_orders": 5058,
+      "delivered_orders": 4781,
+      "net_sales_inr": "67870099.90",
+      "gross_profit_inr": "18228189.88",
+      "aov_inr": "14195.80",
+      "mom_sales_pct": "7.48"
+    },
+    {
+      "month": "2025-08",
+      "total_orders": 5005,
+      "delivered_orders": 4764,
+      "net_sales_inr": "65430159.95",
+      "gross_profit_inr": "17618329.08",
+      "aov_inr": "13734.29",
+      "mom_sales_pct": "-3.60"
+    },
+    {
+      "month": "2025-09",
+      "total_orders": 5062,
+      "delivered_orders": 4835,
+      "net_sales_inr": "67530053.00",
+      "gross_profit_inr": "17854420.00",
+      "aov_inr": "13966.92",
+      "mom_sales_pct": "3.21"
+    },
+    {
+      "month": "2025-10",
+      "total_orders": 6270,
+      "delivered_orders": 5960,
+      "net_sales_inr": "81545401.55",
+      "gross_profit_inr": "21608049.49",
+      "aov_inr": "13682.11",
+      "mom_sales_pct": "20.75"
+    },
+    {
+      "month": "2025-11",
+      "total_orders": 5851,
+      "delivered_orders": 5549,
+      "net_sales_inr": "78306440.95",
+      "gross_profit_inr": "20707389.78",
+      "aov_inr": "14111.81",
+      "mom_sales_pct": "-3.97"
+    },
+    {
+      "month": "2025-12",
+      "total_orders": 6142,
+      "delivered_orders": 4774,
+      "net_sales_inr": "65774412.05",
+      "gross_profit_inr": "17091024.21",
+      "aov_inr": "13777.63",
+      "mom_sales_pct": "-16.00"
+    }
+  ],
+  "categories": [
+    {
+      "category_name": "Electronics",
+      "net_sales_inr": "1031623923.95",
+      "gross_profit_inr": "275051851.56",
+      "units": 32796,
+      "orders_with_category": 26187
+    },
+    {
+      "category_name": "Home & Living",
+      "net_sales_inr": "167733709.40",
+      "gross_profit_inr": "44435910.15",
+      "units": 23100,
+      "orders_with_category": 18944
+    },
+    {
+      "category_name": "Fashion",
+      "net_sales_inr": "100504369.05",
+      "gross_profit_inr": "25141941.68",
+      "units": 44625,
+      "orders_with_category": 34646
+    },
+    {
+      "category_name": "Sports & Outdoors",
+      "net_sales_inr": "69535542.65",
+      "gross_profit_inr": "19101468.41",
+      "units": 14539,
+      "orders_with_category": 12164
+    },
+    {
+      "category_name": "Toys & Games",
+      "net_sales_inr": "27728391.10",
+      "gross_profit_inr": "7120194.97",
+      "units": 8903,
+      "orders_with_category": 7514
+    },
+    {
+      "category_name": "Beauty",
+      "net_sales_inr": "27180037.20",
+      "gross_profit_inr": "7399769.14",
+      "units": 23594,
+      "orders_with_category": 19293
+    },
+    {
+      "category_name": "Books & Stationery",
+      "net_sales_inr": "14344516.85",
+      "gross_profit_inr": "4220561.28",
+      "units": 14450,
+      "orders_with_category": 12088
+    },
+    {
+      "category_name": "Grocery & Essentials",
+      "net_sales_inr": "13287402.55",
+      "gross_profit_inr": "3509135.45",
+      "units": 18054,
+      "orders_with_category": 14963
+    }
+  ],
+  "products": [
+    {
+      "category_id": 1,
+      "category_name": "Electronics",
+      "product_id": 33,
+      "product_name": "Electronics SKU 033",
+      "delivered_units": 427,
+      "product_orders": 374,
+      "net_sales_inr": "25002788.25",
+      "gross_profit_inr": "6765985.47",
+      "gross_margin_pct": "27.06"
+    },
+    {
+      "category_id": 1,
+      "category_name": "Electronics",
+      "product_id": 61,
+      "product_name": "Electronics SKU 061",
+      "delivered_units": 420,
+      "product_orders": 372,
+      "net_sales_inr": "24112700.20",
+      "gross_profit_inr": "7895429.20",
+      "gross_margin_pct": "32.74"
+    },
+    {
+      "category_id": 1,
+      "category_name": "Electronics",
+      "product_id": 12,
+      "product_name": "Electronics SKU 012",
+      "delivered_units": 413,
+      "product_orders": 357,
+      "net_sales_inr": "23852368.50",
+      "gross_profit_inr": "9093598.74",
+      "gross_margin_pct": "38.12"
+    },
+    {
+      "category_id": 1,
+      "category_name": "Electronics",
+      "product_id": 70,
+      "product_name": "Electronics SKU 070",
+      "delivered_units": 415,
+      "product_orders": 361,
+      "net_sales_inr": "23550384.00",
+      "gross_profit_inr": "7841355.80",
+      "gross_margin_pct": "33.30"
+    },
+    {
+      "category_id": 1,
+      "category_name": "Electronics",
+      "product_id": 77,
+      "product_name": "Electronics SKU 077",
+      "delivered_units": 418,
+      "product_orders": 359,
+      "net_sales_inr": "23432951.50",
+      "gross_profit_inr": "6748226.52",
+      "gross_margin_pct": "28.80"
+    },
+    {
+      "category_id": 1,
+      "category_name": "Electronics",
+      "product_id": 47,
+      "product_name": "Electronics SKU 047",
+      "delivered_units": 466,
+      "product_orders": 387,
+      "net_sales_inr": "22311562.80",
+      "gross_profit_inr": "4049470.16",
+      "gross_margin_pct": "18.15"
+    },
+    {
+      "category_id": 1,
+      "category_name": "Electronics",
+      "product_id": 64,
+      "product_name": "Electronics SKU 064",
+      "delivered_units": 395,
+      "product_orders": 342,
+      "net_sales_inr": "22299775.50",
+      "gross_profit_inr": "6666844.70",
+      "gross_margin_pct": "29.90"
+    },
+    {
+      "category_id": 1,
+      "category_name": "Electronics",
+      "product_id": 35,
+      "product_name": "Electronics SKU 035",
+      "delivered_units": 412,
+      "product_orders": 357,
+      "net_sales_inr": "22095122.70",
+      "gross_profit_inr": "5310255.06",
+      "gross_margin_pct": "24.03"
+    },
+    {
+      "category_id": 1,
+      "category_name": "Electronics",
+      "product_id": 36,
+      "product_name": "Electronics SKU 036",
+      "delivered_units": 418,
+      "product_orders": 356,
+      "net_sales_inr": "22051568.00",
+      "gross_profit_inr": "3186007.44",
+      "gross_margin_pct": "14.45"
+    },
+    {
+      "category_id": 1,
+      "category_name": "Electronics",
+      "product_id": 51,
+      "product_name": "Electronics SKU 051",
+      "delivered_units": 392,
+      "product_orders": 330,
+      "net_sales_inr": "21336304.20",
+      "gross_profit_inr": "2662839.32",
+      "gross_margin_pct": "12.48"
+    }
+  ],
+  "customer_segments": [
+    {
+      "behavior_segment": "Loyal",
+      "customers": 8864,
+      "net_sales_inr": "592842645.80",
+      "avg_delivered_orders": "4.87",
+      "avg_recency_days": "43.63"
+    },
+    {
+      "behavior_segment": "Lapsed",
+      "customers": 15278,
+      "net_sales_inr": "443408923.35",
+      "avg_delivered_orders": "2.13",
+      "avg_recency_days": "363.15"
+    },
+    {
+      "behavior_segment": "Returning",
+      "customers": 8907,
+      "net_sales_inr": "381281985.20",
+      "avg_delivered_orders": "3.07",
+      "avg_recency_days": "107.12"
+    },
+    {
+      "behavior_segment": "One-time",
+      "customers": 2394,
+      "net_sales_inr": "34404338.40",
+      "avg_delivered_orders": "1.00",
+      "avg_recency_days": "89.08"
+    }
+  ],
+  "channels": [
+    {
+      "channel": "Mobile App",
+      "all_orders": 63859,
+      "delivered_orders": 60099,
+      "net_sales_inr": "822635656.05",
+      "cancellation_pct": "4.95"
+    },
+    {
+      "channel": "Web",
+      "all_orders": 36897,
+      "delivered_orders": 34779,
+      "net_sales_inr": "483909634.50",
+      "cancellation_pct": "4.83"
+    },
+    {
+      "channel": "Marketplace",
+      "all_orders": 11244,
+      "delivered_orders": 10560,
+      "net_sales_inr": "145392602.20",
+      "cancellation_pct": "5.01"
+    }
+  ],
+  "carriers": [
+    {
+      "carrier": "RoadExpress",
+      "delivered_orders": 17676,
+      "on_time_pct": "64.79",
+      "avg_delivery_days": "6.66"
+    },
+    {
+      "carrier": "ParcelRoute",
+      "delivered_orders": 36246,
+      "on_time_pct": "78.94",
+      "avg_delivery_days": "5.83"
+    },
+    {
+      "carrier": "SwiftShip",
+      "delivered_orders": 51516,
+      "on_time_pct": "85.77",
+      "avg_delivery_days": "5.41"
+    }
+  ],
+  "delivery": [
+    {
+      "state": "UP",
+      "carrier": "RoadExpress",
+      "delivered_orders": 1855,
+      "on_time_pct": "53.69",
+      "avg_delivery_days": "7.27",
+      "avg_review_rating": "3.63",
+      "reviewed_orders": 1317
+    },
+    {
+      "state": "RJ",
+      "carrier": "RoadExpress",
+      "delivered_orders": 1292,
+      "on_time_pct": "54.88",
+      "avg_delivery_days": "7.30",
+      "avg_review_rating": "3.73",
+      "reviewed_orders": 907
+    },
+    {
+      "state": "KA",
+      "carrier": "RoadExpress",
+      "delivered_orders": 3085,
+      "on_time_pct": "65.87",
+      "avg_delivery_days": "6.62",
+      "avg_review_rating": "3.77",
+      "reviewed_orders": 2147
+    },
+    {
+      "state": "MH",
+      "carrier": "RoadExpress",
+      "delivered_orders": 2977,
+      "on_time_pct": "65.91",
+      "avg_delivery_days": "6.63",
+      "avg_review_rating": "3.85",
+      "reviewed_orders": 2152
+    },
+    {
+      "state": "DL",
+      "carrier": "RoadExpress",
+      "delivered_orders": 1752,
+      "on_time_pct": "67.18",
+      "avg_delivery_days": "6.50",
+      "avg_review_rating": "3.84",
+      "reviewed_orders": 1253
+    },
+    {
+      "state": "RJ",
+      "carrier": "ParcelRoute",
+      "delivered_orders": 2489,
+      "on_time_pct": "67.38",
+      "avg_delivery_days": "6.53",
+      "avg_review_rating": "3.82",
+      "reviewed_orders": 1751
+    },
+    {
+      "state": "WB",
+      "carrier": "RoadExpress",
+      "delivered_orders": 1017,
+      "on_time_pct": "67.65",
+      "avg_delivery_days": "6.46",
+      "avg_review_rating": "3.84",
+      "reviewed_orders": 710
+    },
+    {
+      "state": "TG",
+      "carrier": "RoadExpress",
+      "delivered_orders": 1602,
+      "on_time_pct": "67.79",
+      "avg_delivery_days": "6.43",
+      "avg_review_rating": "3.88",
+      "reviewed_orders": 1132
+    },
+    {
+      "state": "GJ",
+      "carrier": "RoadExpress",
+      "delivered_orders": 1237,
+      "on_time_pct": "67.91",
+      "avg_delivery_days": "6.53",
+      "avg_review_rating": "3.87",
+      "reviewed_orders": 876
+    },
+    {
+      "state": "TN",
+      "carrier": "RoadExpress",
+      "delivered_orders": 1873,
+      "on_time_pct": "68.02",
+      "avg_delivery_days": "6.44",
+      "avg_review_rating": "3.86",
+      "reviewed_orders": 1348
+    },
+    {
+      "state": "UP",
+      "carrier": "ParcelRoute",
+      "delivered_orders": 3654,
+      "on_time_pct": "68.53",
+      "avg_delivery_days": "6.43",
+      "avg_review_rating": "3.83",
+      "reviewed_orders": 2606
+    },
+    {
+      "state": "KL",
+      "carrier": "RoadExpress",
+      "delivered_orders": 986,
+      "on_time_pct": "69.78",
+      "avg_delivery_days": "6.40",
+      "avg_review_rating": "3.89",
+      "reviewed_orders": 680
+    }
+  ],
+  "review": [
+    {
+      "delivery_group": "Late",
+      "delivered_orders": 21188,
+      "reviewed_orders": 14981,
+      "avg_review_rating": "2.92"
+    },
+    {
+      "delivery_group": "On time",
+      "delivered_orders": 84250,
+      "reviewed_orders": 59695,
+      "avg_review_rating": "4.29"
+    }
+  ],
+  "fact_reconciliation": {
+    "order_grain_sales": "1451937892.75",
+    "line_grain_sales": "1451937892.75"
+  }
+}

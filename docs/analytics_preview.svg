@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850">
+<rect width="1400" height="850" fill="#F0F5F9"/>
+<rect x="0" y="0" width="1400" height="104" rx="0" fill="#142E47"/>
+<text x="35" y="44" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">CommerceIQ  |  E-Commerce Analytics</text>
+<text x="35" y="78" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#BCD7E4">Original synthetic data  •  PostgreSQL-verified snapshot  •  Jan 2024–Dec 2025  •  INR</text>
+<rect x="35" y="125" width="315" height="112" rx="12" fill="#FFFFFF"/>
+<text x="53" y="157" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#5D7487">NET MERCHANDISE SALES</text>
+<text x="53" y="205" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#087F8C">₹145.19 Cr</text>
+<rect x="370" y="125" width="315" height="112" rx="12" fill="#FFFFFF"/>
+<text x="388" y="157" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#5D7487">ORDERS</text>
+<text x="388" y="205" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#087F8C">112,000</text>
+<rect x="705" y="125" width="315" height="112" rx="12" fill="#FFFFFF"/>
+<text x="723" y="157" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#5D7487">GROSS MARGIN</text>
+<text x="723" y="205" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#087F8C">26.58%</text>
+<rect x="1040" y="125" width="315" height="112" rx="12" fill="#FFFFFF"/>
+<text x="1058" y="157" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#5D7487">ON-TIME RATE</text>
+<text x="1058" y="205" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#087F8C">79.90%</text>
+<rect x="35" y="257" width="820" height="360" rx="12" fill="#FFFFFF"/>
+<text x="55" y="292" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#17364F">Monthly delivered net sales (₹ Cr)</text>
+<line x1="77" y1="551.0" x2="829" y2="551.0" stroke="#DFE8EF"/>
+<text x="44" y="556.0" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#5D7487">0</text>
+<line x1="77" y1="494.0" x2="829" y2="494.0" stroke="#DFE8EF"/>
+<text x="44" y="499.0" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#5D7487">2</text>
+<line x1="77" y1="437.0" x2="829" y2="437.0" stroke="#DFE8EF"/>
+<text x="44" y="442.0" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#5D7487">5</text>
+<line x1="77" y1="380.0" x2="829" y2="380.0" stroke="#DFE8EF"/>
+<text x="44" y="385.0" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#5D7487">7</text>
+<line x1="77" y1="323.0" x2="829" y2="323.0" stroke="#DFE8EF"/>
+<text x="44" y="328.0" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#5D7487">9</text>
+<polyline fill="none" stroke="#087F8C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="77.0,424.0 109.7,428.2 142.4,423.5 175.1,429.5 207.8,424.2 240.5,430.9 273.2,422.8 305.9,427.5 338.6,426.7 371.3,399.8 404.0,398.7 436.7,395.6 469.3,387.0 502.0,394.8 534.7,378.5 567.4,388.5 600.1,384.5 632.8,393.4 665.5,381.6 698.2,387.7 730.9,382.4 763.6,347.4 796.3,355.5 829.0,386.8"/>
+<text x="67.0" y="580" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#5D7487">2024-01</text>
+<text x="230.47826086956522" y="580" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#5D7487">2024-06</text>
+<text x="426.6521739130435" y="580" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#5D7487">2024-12</text>
+<text x="622.8260869565217" y="580" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#5D7487">2025-06</text>
+<text x="819.0" y="580" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#5D7487">2025-12</text>
+<rect x="875" y="257" width="490" height="360" rx="12" fill="#FFFFFF"/>
+<text x="895" y="292" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#17364F">Categories  |  net sales (₹ Cr)</text>
+<text x="895" y="330" font-family="Arial,sans-serif" font-size="15" font-weight="600" fill="#17364F">Electronics</text>
+<rect x="895" y="339" width="380.0" height="13" rx="4" fill="#4065AD"/>
+<text x="1280" y="350" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#5D7487">103.16</text>
+<text x="895" y="384" font-family="Arial,sans-serif" font-size="15" font-weight="600" fill="#17364F">Home &amp; Living</text>
+<rect x="895" y="393" width="61.78492771663295" height="13" rx="4" fill="#4065AD"/>
+<text x="1280" y="404" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#5D7487">16.77</text>
+<text x="895" y="438" font-family="Arial,sans-serif" font-size="15" font-weight="600" fill="#17364F">Fashion</text>
+<rect x="895" y="447" width="37.02091368021729" height="13" rx="4" fill="#4065AD"/>
+<text x="1280" y="458" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#5D7487">10.05</text>
+<text x="895" y="492" font-family="Arial,sans-serif" font-size="15" font-weight="600" fill="#17364F">Sports &amp; Outdoors</text>
+<rect x="895" y="501" width="25.613506621508595" height="13" rx="4" fill="#4065AD"/>
+<text x="1280" y="512" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#5D7487">6.95</text>
+<text x="895" y="546" font-family="Arial,sans-serif" font-size="15" font-weight="600" fill="#17364F">Toys &amp; Games</text>
+<rect x="895" y="555" width="10.213788545786661" height="13" rx="4" fill="#4065AD"/>
+<text x="1280" y="566" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#5D7487">2.77</text>
+<rect x="35" y="637" width="1330" height="180" rx="12" fill="#FFFFFF"/>
+<text x="55" y="675" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#17364F">Operations  |  on-time delivery by carrier</text>
+<text x="55" y="711" font-family="Arial,sans-serif" font-size="16" font-weight="600" fill="#17364F">RoadExpress</text>
+<rect x="55" y="727" width="330" height="18" rx="6" fill="#E4EEF5"/>
+<rect x="55" y="727" width="213.80700000000002" height="18" rx="6" fill="#D9794A"/>
+<text x="395" y="742" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#17364F">64.79%</text>
+<text x="495" y="711" font-family="Arial,sans-serif" font-size="16" font-weight="600" fill="#17364F">ParcelRoute</text>
+<rect x="495" y="727" width="330" height="18" rx="6" fill="#E4EEF5"/>
+<rect x="495" y="727" width="260.502" height="18" rx="6" fill="#087F8C"/>
+<text x="835" y="742" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#17364F">78.94%</text>
+<text x="935" y="711" font-family="Arial,sans-serif" font-size="16" font-weight="600" fill="#17364F">SwiftShip</text>
+<rect x="935" y="727" width="330" height="18" rx="6" fill="#E4EEF5"/>
+<rect x="935" y="727" width="283.041" height="18" rx="6" fill="#087F8C"/>
+<text x="1275" y="742" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#17364F">85.77%</text>
+<text x="55" y="784" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#5D7487">Late review rating 2.92 / 5  •  On-time rating 4.29 / 5  •  Association only, not causation.</text>
+</svg>

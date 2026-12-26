@@ -1,0 +1,857 @@
+{
+  "name": "CommerceIQ",
+  "id": "CommerceIQ",
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": false
+    },
+    "tables": [
+      {
+        "name": "dim_date",
+        "lineageTag": "ae701e84-a114-5c12-9c89-e3d034445720",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none",
+            "lineageTag": "c5aae7d9-4352-5a8b-aeb4-79d5b9a07230",
+            "isHidden": true
+          },
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "summarizeBy": "none",
+            "lineageTag": "95a50c64-817d-515f-9dde-c1237eb355b3",
+            "formatString": "yyyy-MM-dd",
+            "isKey": true
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none",
+            "lineageTag": "d865ca42-fb57-5551-8b93-1448e9df9ca1"
+          },
+          {
+            "name": "month_num",
+            "dataType": "int64",
+            "sourceColumn": "month_num",
+            "summarizeBy": "none",
+            "lineageTag": "1e7429d3-e48d-5c82-bd9f-6b321491b462",
+            "isHidden": true
+          },
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month",
+            "summarizeBy": "none",
+            "lineageTag": "57843401-2294-59d4-8b03-ef92b5c5a7a0"
+          },
+          {
+            "name": "quarter",
+            "dataType": "string",
+            "sourceColumn": "quarter",
+            "summarizeBy": "none",
+            "lineageTag": "f0f94a94-76fe-5310-9c61-8face4e662e7"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\dim_date.csv\"), [Delimiter=\",\", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(Nulls,{{\"date_key\", Int64.Type}, {\"date\", type date}, {\"year\", Int64.Type}, {\"month_num\", Int64.Type}, {\"month\", type text}, {\"quarter\", type text}},\"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "dim_customer",
+        "lineageTag": "bf778869-513f-592f-8b5f-38ca036708fb",
+        "columns": [
+          {
+            "name": "customer_id",
+            "dataType": "int64",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none",
+            "lineageTag": "1ad6bc60-9f66-516e-ad56-d9c7705f0aff",
+            "isHidden": true,
+            "isKey": true
+          },
+          {
+            "name": "joined_on",
+            "dataType": "dateTime",
+            "sourceColumn": "joined_on",
+            "summarizeBy": "none",
+            "lineageTag": "5773defc-b30f-58d8-8db8-bcb11f23ffb6",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "state",
+            "dataType": "string",
+            "sourceColumn": "state",
+            "summarizeBy": "none",
+            "lineageTag": "eaff40e1-c9c7-535b-8a4d-294fb5bcba1b"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none",
+            "lineageTag": "70da8e5e-b047-5472-b254-2146973bd5f7"
+          },
+          {
+            "name": "segment",
+            "dataType": "string",
+            "sourceColumn": "segment",
+            "summarizeBy": "none",
+            "lineageTag": "5c293a0b-a93b-5b75-9eec-2dab2a0aa940"
+          },
+          {
+            "type": "calculated",
+            "name": "Behavior Segment",
+            "dataType": "string",
+            "expression": [
+              "VAR Purchases = FILTER(RELATEDTABLE('fact_order'), 'fact_order'[order_status] = \"Delivered\")",
+              "VAR Frequency = COUNTROWS(Purchases)",
+              "VAR Key = MAXX(Purchases, 'fact_order'[order_date_key])",
+              "VAR PurchaseDate = IF(Frequency > 0, DATE(INT(Key / 10000), MOD(INT(Key / 100), 100), MOD(Key, 100)), BLANK())",
+              "VAR Recency = IF(Frequency > 0, DATEDIFF(PurchaseDate, DATE(2025,12,31), DAY), BLANK())",
+              "RETURN SWITCH(TRUE(), Frequency = 0, \"No delivered orders\", Frequency >= 3 && Recency <= 90, \"Loyal\", Recency > 180, \"Lapsed\", Frequency = 1, \"One-time\", \"Returning\")"
+            ],
+            "summarizeBy": "none",
+            "lineageTag": "e48fbbdd-4df7-5991-a957-ff5a5f130c75"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_customer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\dim_customer.csv\"), [Delimiter=\",\", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(Nulls,{{\"customer_id\", Int64.Type}, {\"joined_on\", type date}, {\"state\", type text}, {\"city\", type text}, {\"segment\", type text}},\"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_product",
+        "lineageTag": "a2754481-d868-5dbf-88da-2bb16d166ac2",
+        "columns": [
+          {
+            "name": "product_id",
+            "dataType": "int64",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none",
+            "lineageTag": "e1fa0f01-cabf-5e7d-96f4-da9b50373b00",
+            "isHidden": true,
+            "isKey": true
+          },
+          {
+            "name": "category_id",
+            "dataType": "int64",
+            "sourceColumn": "category_id",
+            "summarizeBy": "none",
+            "lineageTag": "9b70a992-a339-54ba-9b44-b060230736c6",
+            "isHidden": true
+          },
+          {
+            "name": "category_name",
+            "dataType": "string",
+            "sourceColumn": "category_name",
+            "summarizeBy": "none",
+            "lineageTag": "d2a0e825-f59a-57ed-9bdb-7628cd1bd075"
+          },
+          {
+            "name": "product_name",
+            "dataType": "string",
+            "sourceColumn": "product_name",
+            "summarizeBy": "none",
+            "lineageTag": "b604253e-692e-5b23-98c9-16e9a6518fde"
+          },
+          {
+            "name": "unit_cost",
+            "dataType": "decimal",
+            "sourceColumn": "unit_cost",
+            "summarizeBy": "none",
+            "lineageTag": "418b66bd-8d8a-5c57-9ce3-b10e942ed2f7",
+            "formatString": "₹#,0.00"
+          },
+          {
+            "name": "list_price",
+            "dataType": "decimal",
+            "sourceColumn": "list_price",
+            "summarizeBy": "none",
+            "lineageTag": "29572a21-0c50-5621-9276-79ebdecc3fcf",
+            "formatString": "₹#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_product",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\dim_product.csv\"), [Delimiter=\",\", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(Nulls,{{\"product_id\", Int64.Type}, {\"category_id\", Int64.Type}, {\"category_name\", type text}, {\"product_name\", type text}, {\"unit_cost\", Currency.Type}, {\"list_price\", Currency.Type}},\"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_seller",
+        "lineageTag": "097c4de8-89bc-58bf-bd7c-47cc066ac26e",
+        "columns": [
+          {
+            "name": "seller_id",
+            "dataType": "int64",
+            "sourceColumn": "seller_id",
+            "summarizeBy": "none",
+            "lineageTag": "5394f2cd-4255-5d20-ab71-e16261f13800",
+            "isHidden": true,
+            "isKey": true
+          },
+          {
+            "name": "seller_name",
+            "dataType": "string",
+            "sourceColumn": "seller_name",
+            "summarizeBy": "none",
+            "lineageTag": "0164ee24-46ca-53df-b130-60bab366a026"
+          },
+          {
+            "name": "seller_state",
+            "dataType": "string",
+            "sourceColumn": "seller_state",
+            "summarizeBy": "none",
+            "lineageTag": "6d1e7de1-447e-5e81-a6b5-b5984d3c7398"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_seller",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\dim_seller.csv\"), [Delimiter=\",\", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(Nulls,{{\"seller_id\", Int64.Type}, {\"seller_name\", type text}, {\"seller_state\", type text}},\"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_order",
+        "lineageTag": "bf7e451c-42a6-549d-8f9f-95e12cb7ec53",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "int64",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none",
+            "lineageTag": "8a943388-94ea-5a0a-9086-b55b43aa06b1",
+            "isHidden": true
+          },
+          {
+            "name": "order_date_key",
+            "dataType": "int64",
+            "sourceColumn": "order_date_key",
+            "summarizeBy": "none",
+            "lineageTag": "956bac0c-64e7-5bb0-89a4-f9eab420ac03",
+            "isHidden": true
+          },
+          {
+            "name": "customer_id",
+            "dataType": "int64",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none",
+            "lineageTag": "508c5265-6e68-5b84-8035-c36afcae6e93",
+            "isHidden": true
+          },
+          {
+            "name": "order_status",
+            "dataType": "string",
+            "sourceColumn": "order_status",
+            "summarizeBy": "none",
+            "lineageTag": "91367044-7436-5cad-900a-2a951155dade"
+          },
+          {
+            "name": "channel",
+            "dataType": "string",
+            "sourceColumn": "channel",
+            "summarizeBy": "none",
+            "lineageTag": "25b128e2-f9b9-5046-a134-b9d8e310bdb4"
+          },
+          {
+            "name": "payment_method",
+            "dataType": "string",
+            "sourceColumn": "payment_method",
+            "summarizeBy": "none",
+            "lineageTag": "f7803e42-87cb-5c15-b465-5b15d100438d"
+          },
+          {
+            "name": "installments",
+            "dataType": "int64",
+            "sourceColumn": "installments",
+            "summarizeBy": "none",
+            "lineageTag": "30bc4ea2-df10-5c48-a62d-84cb5265e3cc"
+          },
+          {
+            "name": "gross_amount",
+            "dataType": "decimal",
+            "sourceColumn": "gross_amount",
+            "summarizeBy": "none",
+            "lineageTag": "12ddd285-73ad-5726-a3c1-af9ee60f3bcb",
+            "formatString": "₹#,0.00"
+          },
+          {
+            "name": "discount_amount",
+            "dataType": "decimal",
+            "sourceColumn": "discount_amount",
+            "summarizeBy": "none",
+            "lineageTag": "0ea9c58c-3e63-5606-8b41-556fcf0f484b",
+            "formatString": "₹#,0.00"
+          },
+          {
+            "name": "shipping_charge",
+            "dataType": "decimal",
+            "sourceColumn": "shipping_charge",
+            "summarizeBy": "none",
+            "lineageTag": "8fb2fc40-e8e1-51e3-b929-565a55f78784",
+            "formatString": "₹#,0.00"
+          },
+          {
+            "name": "net_merchandise",
+            "dataType": "decimal",
+            "sourceColumn": "net_merchandise",
+            "summarizeBy": "none",
+            "lineageTag": "51b47945-d187-5a92-8442-0e3ecf3a2a83",
+            "formatString": "₹#,0.00"
+          },
+          {
+            "name": "paid_amount",
+            "dataType": "decimal",
+            "sourceColumn": "paid_amount",
+            "summarizeBy": "none",
+            "lineageTag": "bf939fd4-fb13-5632-aa2e-52656e1db9ef",
+            "formatString": "₹#,0.00"
+          },
+          {
+            "name": "net_sales",
+            "dataType": "decimal",
+            "sourceColumn": "net_sales",
+            "summarizeBy": "none",
+            "lineageTag": "351ae8da-6a3c-586e-9380-7516d83641d4",
+            "formatString": "₹#,0.00"
+          },
+          {
+            "name": "cost_of_goods",
+            "dataType": "decimal",
+            "sourceColumn": "cost_of_goods",
+            "summarizeBy": "none",
+            "lineageTag": "5f4be1e5-8ce1-506c-86fb-5d2440ef6197",
+            "formatString": "₹#,0.00"
+          },
+          {
+            "name": "gross_profit",
+            "dataType": "decimal",
+            "sourceColumn": "gross_profit",
+            "summarizeBy": "none",
+            "lineageTag": "9573cfb0-d6fe-5430-939e-512cd58a4c51",
+            "formatString": "₹#,0.00"
+          },
+          {
+            "name": "carrier",
+            "dataType": "string",
+            "sourceColumn": "carrier",
+            "summarizeBy": "none",
+            "lineageTag": "c3b39d1b-7c63-5724-a92f-f0fd1033e6a7"
+          },
+          {
+            "name": "promised_date",
+            "dataType": "dateTime",
+            "sourceColumn": "promised_date",
+            "summarizeBy": "none",
+            "lineageTag": "9eb550a5-a76c-5e45-90bd-765c66044215",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "shipped_date",
+            "dataType": "dateTime",
+            "sourceColumn": "shipped_date",
+            "summarizeBy": "none",
+            "lineageTag": "6fcc19d1-fe26-5c48-a3a6-b46a8f13cb09",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "delivered_date",
+            "dataType": "dateTime",
+            "sourceColumn": "delivered_date",
+            "summarizeBy": "none",
+            "lineageTag": "920ee69c-e140-599e-90a0-1cc9f08a237a",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "delivery_days",
+            "dataType": "int64",
+            "sourceColumn": "delivery_days",
+            "summarizeBy": "none",
+            "lineageTag": "2040e45b-dcfb-583c-afb3-d56736b9e851"
+          },
+          {
+            "name": "is_on_time",
+            "dataType": "int64",
+            "sourceColumn": "is_on_time",
+            "summarizeBy": "none",
+            "lineageTag": "25d3c6a4-b3b0-5baa-af76-9cdf02094fcc"
+          },
+          {
+            "name": "rating",
+            "dataType": "int64",
+            "sourceColumn": "rating",
+            "summarizeBy": "none",
+            "lineageTag": "feab779b-ad99-510c-b4d6-89a4311a4e1b"
+          },
+          {
+            "type": "calculated",
+            "name": "Delivery Timeliness",
+            "dataType": "string",
+            "expression": "IF(ISBLANK('fact_order'[is_on_time]), \"Not delivered\", IF('fact_order'[is_on_time] = 1, \"On time\", \"Late\"))",
+            "summarizeBy": "none",
+            "lineageTag": "0b1975a9-ee3d-53cd-ba5c-0755a07f80af"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_order",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\fact_order.csv\"), [Delimiter=\",\", Columns=22, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(Nulls,{{\"order_id\", Int64.Type}, {\"order_date_key\", Int64.Type}, {\"customer_id\", Int64.Type}, {\"order_status\", type text}, {\"channel\", type text}, {\"payment_method\", type text}, {\"installments\", Int64.Type}, {\"gross_amount\", Currency.Type}, {\"discount_amount\", Currency.Type}, {\"shipping_charge\", Currency.Type}, {\"net_merchandise\", Currency.Type}, {\"paid_amount\", Currency.Type}, {\"net_sales\", Currency.Type}, {\"cost_of_goods\", Currency.Type}, {\"gross_profit\", Currency.Type}, {\"carrier\", type text}, {\"promised_date\", type date}, {\"shipped_date\", type date}, {\"delivered_date\", type date}, {\"delivery_days\", Int64.Type}, {\"is_on_time\", Int64.Type}, {\"rating\", Int64.Type}},\"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Orders",
+            "expression": "COUNTROWS('fact_order')",
+            "formatString": "0",
+            "lineageTag": "10f27291-e08b-5b7d-b87e-a9a0cf312018"
+          },
+          {
+            "name": "Delivered Orders",
+            "expression": "CALCULATE(COUNTROWS('fact_order'), KEEPFILTERS('fact_order'[order_status] = \"Delivered\"))",
+            "formatString": "0",
+            "lineageTag": "22527c46-a1b4-503d-bd3a-97b45d74f03e"
+          },
+          {
+            "name": "Cancelled Orders",
+            "expression": "CALCULATE(COUNTROWS('fact_order'), KEEPFILTERS('fact_order'[order_status] = \"Cancelled\"))",
+            "formatString": "0",
+            "lineageTag": "ed3541c5-e75e-57a0-96c4-9d25109c12a4"
+          },
+          {
+            "name": "Cancellation Rate",
+            "expression": "DIVIDE([Cancelled Orders], [Total Orders])",
+            "formatString": "0.00%",
+            "lineageTag": "dd10896a-7781-5c56-9f91-831929274b7c"
+          },
+          {
+            "name": "Net Sales",
+            "expression": "SUM('fact_order'[net_sales])",
+            "formatString": "₹#,0.00",
+            "lineageTag": "8f3b8f93-166a-5400-a96f-e0e155454001"
+          },
+          {
+            "name": "Gross Profit",
+            "expression": "SUM('fact_order'[gross_profit])",
+            "formatString": "₹#,0.00",
+            "lineageTag": "63d9fbd5-e718-55d9-8175-bdb813da467e"
+          },
+          {
+            "name": "Gross Margin",
+            "expression": "DIVIDE([Gross Profit], [Net Sales])",
+            "formatString": "0.00%",
+            "lineageTag": "436f4eaa-a34e-5fd2-b1de-56e9b8c6ae72"
+          },
+          {
+            "name": "Average Order Value",
+            "expression": "DIVIDE([Net Sales], [Delivered Orders])",
+            "formatString": "₹#,0.00",
+            "lineageTag": "170cceb3-8771-5575-bd75-fa11dea4a7e9"
+          },
+          {
+            "name": "Purchasing Customers",
+            "expression": "CALCULATE(DISTINCTCOUNT('fact_order'[customer_id]), KEEPFILTERS('fact_order'[order_status] = \"Delivered\"))",
+            "formatString": "0",
+            "lineageTag": "408987c7-f37e-54a1-ac3b-85db4950df74"
+          },
+          {
+            "name": "Repeat Buyers",
+            "expression": "COUNTROWS(FILTER(VALUES('fact_order'[customer_id]), CALCULATE([Delivered Orders]) >= 2))",
+            "formatString": "0",
+            "lineageTag": "ac68f7b2-ecd0-508c-8859-575a2064a24d"
+          },
+          {
+            "name": "Repeat Customer Rate",
+            "expression": "DIVIDE([Repeat Buyers], [Purchasing Customers])",
+            "formatString": "0.00%",
+            "lineageTag": "27b2c8bf-5811-534c-a1d9-95ef84c8fe31"
+          },
+          {
+            "name": "On Time Delivered",
+            "expression": "CALCULATE(COUNTROWS('fact_order'), KEEPFILTERS('fact_order'[is_on_time] = 1))",
+            "formatString": "0",
+            "lineageTag": "1ebeed36-eb75-5f33-89dc-ec32c7146113"
+          },
+          {
+            "name": "On Time Rate",
+            "expression": "DIVIDE([On Time Delivered], [Delivered Orders])",
+            "formatString": "0.00%",
+            "lineageTag": "1ae81d20-c1e2-564b-af3c-06a6c551e7ce"
+          },
+          {
+            "name": "Average Delivery Days",
+            "expression": "CALCULATE(AVERAGE('fact_order'[delivery_days]), KEEPFILTERS('fact_order'[order_status] = \"Delivered\"))",
+            "formatString": "0.00",
+            "lineageTag": "55e1006d-7114-547f-a3f3-4c9ccf3c5cec"
+          },
+          {
+            "name": "Average Review Rating",
+            "expression": "AVERAGE('fact_order'[rating])",
+            "formatString": "0.00",
+            "lineageTag": "5ea7626c-818c-5865-bdb2-67bc4ab35cc9"
+          },
+          {
+            "name": "Reviewed Orders",
+            "expression": "COUNT('fact_order'[rating])",
+            "formatString": "0",
+            "lineageTag": "356b3767-c70c-5ee0-b5ed-85e31f50e753"
+          },
+          {
+            "name": "Paid Amount",
+            "expression": "SUM('fact_order'[paid_amount])",
+            "formatString": "₹#,0.00",
+            "lineageTag": "3deb2977-284f-588a-9519-ea48fa6d1fc8"
+          },
+          {
+            "name": "Previous Year Sales",
+            "expression": "CALCULATE([Net Sales], SAMEPERIODLASTYEAR('dim_date'[date]))",
+            "formatString": "₹#,0.00",
+            "lineageTag": "24026968-8085-5ee7-9203-f80ccb2f2f37"
+          },
+          {
+            "name": "YoY Sales Growth",
+            "expression": "DIVIDE([Net Sales] - [Previous Year Sales], [Previous Year Sales])",
+            "formatString": "0.00%",
+            "lineageTag": "4fcd5ae2-1ff2-5219-ab6e-3c04f369d56a"
+          }
+        ]
+      },
+      {
+        "name": "fact_line",
+        "lineageTag": "d64ac8bb-175b-5f17-b378-eb96181a64ea",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "int64",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none",
+            "lineageTag": "ac972aec-9eda-5ea0-95fb-77a4398e97cc",
+            "isHidden": true
+          },
+          {
+            "name": "line_no",
+            "dataType": "int64",
+            "sourceColumn": "line_no",
+            "summarizeBy": "none",
+            "lineageTag": "fbece11c-8079-5899-bb1c-4dfb0876919d",
+            "isHidden": true
+          },
+          {
+            "name": "order_date_key",
+            "dataType": "int64",
+            "sourceColumn": "order_date_key",
+            "summarizeBy": "none",
+            "lineageTag": "a8b00315-f70a-5910-b041-e432af34e51f",
+            "isHidden": true
+          },
+          {
+            "name": "customer_id",
+            "dataType": "int64",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none",
+            "lineageTag": "5325837a-f359-579c-8e4e-739dcf06d05a",
+            "isHidden": true
+          },
+          {
+            "name": "product_id",
+            "dataType": "int64",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none",
+            "lineageTag": "82b0b7a5-8f79-5870-9aac-6e16e999eb01",
+            "isHidden": true
+          },
+          {
+            "name": "seller_id",
+            "dataType": "int64",
+            "sourceColumn": "seller_id",
+            "summarizeBy": "none",
+            "lineageTag": "8709938f-4910-5d9c-8fb4-6bb0dcb967c6",
+            "isHidden": true
+          },
+          {
+            "name": "order_status",
+            "dataType": "string",
+            "sourceColumn": "order_status",
+            "summarizeBy": "none",
+            "lineageTag": "2102d14d-c8cb-5008-a49a-28ca84dcd0cb"
+          },
+          {
+            "name": "channel",
+            "dataType": "string",
+            "sourceColumn": "channel",
+            "summarizeBy": "none",
+            "lineageTag": "a551f54f-a607-564a-90f0-f916ad05fe8d"
+          },
+          {
+            "name": "quantity",
+            "dataType": "int64",
+            "sourceColumn": "quantity",
+            "summarizeBy": "none",
+            "lineageTag": "eb3de218-bd3c-531c-bdc8-84f90c3240b0"
+          },
+          {
+            "name": "unit_price",
+            "dataType": "decimal",
+            "sourceColumn": "unit_price",
+            "summarizeBy": "none",
+            "lineageTag": "d5e7e657-90b3-5f7b-8f7d-97a8c86755b9",
+            "formatString": "₹#,0.00"
+          },
+          {
+            "name": "discount_amount",
+            "dataType": "decimal",
+            "sourceColumn": "discount_amount",
+            "summarizeBy": "none",
+            "lineageTag": "9960f305-f467-518b-8780-120677aab054",
+            "formatString": "₹#,0.00"
+          },
+          {
+            "name": "shipping_charge",
+            "dataType": "decimal",
+            "sourceColumn": "shipping_charge",
+            "summarizeBy": "none",
+            "lineageTag": "03ca3b27-1b23-5a60-b036-a81ac6941bc4",
+            "formatString": "₹#,0.00"
+          },
+          {
+            "name": "net_sales",
+            "dataType": "decimal",
+            "sourceColumn": "net_sales",
+            "summarizeBy": "none",
+            "lineageTag": "774da31b-bcc8-5ad4-9320-7e293a19e012",
+            "formatString": "₹#,0.00"
+          },
+          {
+            "name": "cost_of_goods",
+            "dataType": "decimal",
+            "sourceColumn": "cost_of_goods",
+            "summarizeBy": "none",
+            "lineageTag": "214f5aae-170a-533d-83e5-c3164e9deb4e",
+            "formatString": "₹#,0.00"
+          },
+          {
+            "name": "gross_profit",
+            "dataType": "decimal",
+            "sourceColumn": "gross_profit",
+            "summarizeBy": "none",
+            "lineageTag": "04b3c596-2087-5411-bcc3-34239540498d",
+            "formatString": "₹#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_line",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\fact_line.csv\"), [Delimiter=\",\", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers,\"\",null,Replacer.ReplaceValue,Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(Nulls,{{\"order_id\", Int64.Type}, {\"line_no\", Int64.Type}, {\"order_date_key\", Int64.Type}, {\"customer_id\", Int64.Type}, {\"product_id\", Int64.Type}, {\"seller_id\", Int64.Type}, {\"order_status\", type text}, {\"channel\", type text}, {\"quantity\", Int64.Type}, {\"unit_price\", Currency.Type}, {\"discount_amount\", Currency.Type}, {\"shipping_charge\", Currency.Type}, {\"net_sales\", Currency.Type}, {\"cost_of_goods\", Currency.Type}, {\"gross_profit\", Currency.Type}},\"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Product Net Sales",
+            "expression": "SUM('fact_line'[net_sales])",
+            "formatString": "₹#,0.00",
+            "lineageTag": "55db05ef-3d13-564e-8fb3-1675235ef77f"
+          },
+          {
+            "name": "Product Gross Profit",
+            "expression": "SUM('fact_line'[gross_profit])",
+            "formatString": "₹#,0.00",
+            "lineageTag": "7c0a98dc-a8a9-53e6-abed-70f2267e3f9a"
+          },
+          {
+            "name": "Product Gross Margin",
+            "expression": "DIVIDE([Product Gross Profit], [Product Net Sales])",
+            "formatString": "0.00%",
+            "lineageTag": "30480459-6712-5c6c-8240-c604adffbcea"
+          },
+          {
+            "name": "Delivered Units",
+            "expression": "CALCULATE(SUM('fact_line'[quantity]), KEEPFILTERS('fact_line'[order_status] = \"Delivered\"))",
+            "formatString": "0",
+            "lineageTag": "73f25678-4557-5843-9ded-f1a6b492b2c3"
+          },
+          {
+            "name": "Orders with Product",
+            "expression": "CALCULATE(DISTINCTCOUNT('fact_line'[order_id]), KEEPFILTERS('fact_line'[order_status] = \"Delivered\"))",
+            "formatString": "0",
+            "lineageTag": "79e7d41b-7083-5d1b-988a-bce7d2e8a94e"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "91c7ba66-5bb2-50d3-a8ab-782d0e8cfb74",
+        "fromTable": "fact_order",
+        "fromColumn": "order_date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "671b1b95-bb3d-5066-9721-9dda1e95ab5e",
+        "fromTable": "fact_order",
+        "fromColumn": "customer_id",
+        "toTable": "dim_customer",
+        "toColumn": "customer_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "7313aa27-ce0f-514e-8a14-74b58cbd543a",
+        "fromTable": "fact_line",
+        "fromColumn": "order_date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "41a3671a-90f5-5bf4-b745-8688e0153002",
+        "fromTable": "fact_line",
+        "fromColumn": "customer_id",
+        "toTable": "dim_customer",
+        "toColumn": "customer_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "d2ad07be-ea9a-5d9a-8d65-6ffac09ad4e8",
+        "fromTable": "fact_line",
+        "fromColumn": "product_id",
+        "toTable": "dim_product",
+        "toColumn": "product_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "0006bbd3-4b61-5ae5-bdad-50efe1937b01",
+        "fromTable": "fact_line",
+        "fromColumn": "seller_id",
+        "toTable": "dim_seller",
+        "toColumn": "seller_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "expression": "\"C:\\CommerceIQ\\data\\bi\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "lineageTag": "89609157-1338-5d25-af2a-05f145c0db9f"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DataFolder\", \"dim_date\", \"dim_customer\", \"dim_product\", \"dim_seller\", \"fact_order\", \"fact_line\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}
